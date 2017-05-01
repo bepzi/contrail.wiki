@@ -37,6 +37,68 @@ Currently there is only one global option: `modules`, which takes an array of st
 modules = ["exit_code", "cwd", "prompt"]
 ```
 
+### Common options
+
+Every module accepts the following options:
+
+* `module.modulename.separator` - String to display after printing out the padding and content but before the next module. (Default: "")
+
+* `module.modulename.padding_left` - String to display to the left of the output. (Default: " ")
+
+* `module.modulename.padding_right` - String to display to the right of the output. (Default: " ")
+
+* `module.modulename.style` - How the module looks when it is printed (see below)
+
+#### Configuring styles
+
+Style options belong underneath the general options of the module. It looks something like this:
+
+```toml
+[modules.modulename]
+# General options, like output, separator, padding...
+
+    [modules.modulename.style]
+    foreground = 15
+    background = "blue"
+    text_properties = "bold"
+```
+
+The above example would result in bright white, bolded text on a blue background.
+
+`foreground` and `background` accept several kinds of color representations:
+
+1. One of the following colors, as a string: `black, red, green, yellow, blue, purple, cyan, white` (recommended)
+
+2. The color as a `u8`, as shown [here](https://upload.wikimedia.org/wikipedia/commons/1/15/Xterm_256color_chart.svg) (probably not compatible with your terminal emulator)
+
+3. The color as a comma-separated RGB tuple (probably not compatible with your terminal emulator)
+
+Another example:
+
+```toml
+[modules.modulename.style]
+foreground = 15   # Very bright white
+background = "(0, 63, 63)"   # A dark turquoise
+```
+
+`text_properties` can either be a single string or an array of the properties you wish to apply to the text. The following are valid (although probably not all are supported by your terminal emulator): `bold, blink, dimmed, hidden, italic, reverse, strikethrough, underline`.
+
+An example:
+
+```toml
+[modules.modulename.style]
+text_properties = "bold"
+```
+
+or:
+
+
+
+```toml
+[modules.modulename.style]
+text_properties = ["bold", "underline"]
+```
+
 ### Custom outputs
 
 Every module accepts an `output` parameter that overrides the original output. For example, if you wanted to make the "prompt" module output "µ" instead of the default "$", you would do:
