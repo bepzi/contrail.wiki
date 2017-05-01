@@ -20,3 +20,12 @@ Displays the current working directory.
 ### git
 
 Displays information about the current Git repository, if any. Displays nothing if not currently in a Git repository, or if the repository has no HEAD.
+
+### exit_code
+
+Displays the exit code of the last-executed command, and changes colors in the same way as the "prompt" module.
+
+`modules.exit_code.style` is redundant for this module and won't do anything.
+
+* `modules.exit_code.style_success` - How the module looks for an exit code of zero. Same structure as any other `style` option.
+* `modules.exit_code.style_error` - How the module looks for non-zero exit codes. Same structure as any other `style` option.
