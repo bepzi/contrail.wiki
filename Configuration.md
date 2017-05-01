@@ -8,7 +8,7 @@
 
 Look in the `example` folder for more examples of valid config files.
 
-`contrail` expects its config file to look something like this:
+`contrail` expects the config file to look something like this:
 
 ```toml
 [global]
@@ -25,3 +25,15 @@ Look in the `example` folder for more examples of valid config files.
         [modules.modulename2]
 # etc...
 ```
+
+In general, `[modules.modulename]` refers to settings that change the way the module behaves, and `[modules.modulename.style]` changes the way the module looks when it is printed.
+
+Every module accepts an `output` parameter that overrides the original output. For example, if you wanted to make the "prompt" module output "µ" instead of the default "$", you would do:
+
+```toml
+# rest of config
+[modules.prompt]
+output = "µ"
+```
+
+**A word of caution:** Since this text gets directly assigned to the `PS1` variable (in BASH), it's possible to execute arbitrary shell commands via this option. Don't do anything stupid like `output = "rm -rf $HOME"`.
