@@ -28,6 +28,17 @@ Look in the `example` folder for more examples of valid config files.
 
 In general, `[modules.modulename]` refers to settings that change the way the module behaves, and `[modules.modulename.style]` changes the way the module looks when it is printed.
 
+### Global options
+
+Currently there is only one global option: `modules`, which takes an array of strings representing the names of the modules you want to display in your prompt. By default this is `["cwd", "git", "prompt"]`, but if you wanted to have (for example) the exit code of the last executed command, the current working directory, and the prompt *only*, you could do:
+
+```toml
+[global]
+modules = ["exit_code", "cwd", "prompt"]
+```
+
+### Custom outputs
+
 Every module accepts an `output` parameter that overrides the original output. For example, if you wanted to make the "prompt" module output "µ" instead of the default "$", you would do:
 
 ```toml
@@ -36,4 +47,27 @@ Every module accepts an `output` parameter that overrides the original output. F
 output = "µ"
 ```
 
-**A word of caution:** Since this text gets directly assigned to the `PS1` variable (in BASH), it's possible to execute arbitrary shell commands via this option. Don't do anything stupid like `output = "rm -rf $HOME"`.
+**A word of caution:** Since this text gets directly assigned to the `PS1` variable (in BASH), it's possible to execute arbitrary shell commands. Don't do anything stupid like `output = "$(rm -rf $HOME)"`. However, this also means it's possible to write your own shell scripts and have them show up in their own module.
+
+### Custom modules
+
+There are two ways to get custom modules into the program:
+
+1. Hack on the source code and add it (and if you do, please submit a pull request!)
+
+2. Define a module in the `global.modules` option, then set the new module's `output` to some string.
+
+An example of the second:
+
+```toml
+[global]
+modules = ["my_custom_module", "cwd", "prompt"]
+
+    [modules]
+
+        [modules.my_custom_module]
+        output = "This is a custom module!"
+
+            [modules.my_custom_module.style]
+            # Set the foreground, background, etc...
+```
