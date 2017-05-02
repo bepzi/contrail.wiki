@@ -15,7 +15,7 @@ Typically the last part of your prompt. This module is in charge of two things: 
 
 Displays the current working directory.
 
-* `modules.cwd.max_depth` - the number of directory levels to show before truncating them with `...` (by default 4).
+* `modules.cwd.max_depth` - Number of directory levels to show before truncating them with "..." (Default: 4).
 
 ### git
 
